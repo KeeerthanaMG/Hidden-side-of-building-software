@@ -1,0 +1,8 @@
+{
+  "name": "The Hidden Side of Building Software",
+  "description": "An interactive, visually cinematic, responsive storytelling website for a 1-hour student seminar about the realities and human side of software engineering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
