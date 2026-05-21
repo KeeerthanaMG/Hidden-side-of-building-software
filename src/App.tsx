@@ -18,19 +18,7 @@ export default function App() {
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>('prologue');
-  const [uptime, setUptime] = useState<string>('00:00:00');
 
-  useEffect(() => {
-    const startTime = Date.now();
-    const interval = setInterval(() => {
-      const diff = Date.now() - startTime;
-      const hours = Math.floor(diff / 3600000).toString().padStart(2, '0');
-      const minutes = Math.floor((diff % 3600000) / 60000).toString().padStart(2, '0');
-      const seconds = Math.floor((diff % 60000) / 1000).toString().padStart(2, '0');
-      setUptime(`${hours}:${minutes}:${seconds}`);
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   // Track dynamic scroll positioning
   useEffect(() => {
@@ -99,13 +87,12 @@ export default function App() {
       {/* 2. CHIC GLASSMORPHIC HEADER NAVBAR */}
       <nav className="fixed top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-5xl h-14 rounded-2xl bg-zinc-950/70 backdrop-blur-md border border-white/10 z-40 flex items-center justify-between px-5 select-none transition-transform shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
         
-        {/* Title logo (humble, human, literal labels) */}
+        {/* Title logo */}
         <div 
           onClick={() => scrollToAnchor('hero-section')} 
-          className="flex items-center gap-2.5 cursor-pointer font-mono font-bold text-xs tracking-tight text-white group border-r border-white/10 pr-4 pointer-events-auto"
+          className="flex items-center gap-2 cursor-pointer font-mono font-bold text-xs tracking-tight text-white group pointer-events-auto"
         >
-          <div className="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)] animate-pulse"></div>
-          <span className="font-mono tracking-widest text-[10px] sm:text-xs text-white/90 underline underline-offset-4">SEM-LOG: BETA</span>
+          <span className="font-mono tracking-widest text-[10px] sm:text-xs text-white/90 uppercase">The Hidden Side</span>
         </div>
 
         {/* Desktop Anchor items */}
@@ -123,11 +110,6 @@ export default function App() {
               {item.label}
             </button>
           ))}
-        </div>
-
-        {/* Dynamic Uptime Badge from template */}
-        <div className="hidden sm:flex items-center gap-2.5 px-3 py-1 border border-white/10 bg-zinc-950/60 rounded-full text-[10px] font-mono text-zinc-400">
-          <span className="text-white/50 text-[9px] uppercase tracking-wider">Uptime: <span className="text-cyan-400 font-bold">{uptime}</span></span>
         </div>
 
         {/* Mobile toggle button */}
